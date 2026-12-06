@@ -1,0 +1,138 @@
+\documentclass[UTF8]{swputhesis}
+\usepackage{lineno,hyperref}
+
+\hypersetup
+{
+colorlinks=true,
+linkcolor=black,
+filecolor=black,
+urlcolor=blue,
+citecolor=black,
+}
+
+\usepackage{biblatex}
+% \usepackage{ctex}
+\usepackage[nameinlink]{cleveref}  % after hyperref package
+\usepackage{subfig}  % for subfigures
+\usepackage{float} % 需在导言区引入
+% 基础运行环境包
+\usepackage{fontspec}
+\usepackage{xspace}
+\usepackage{float}
+\usepackage{color}
+\usepackage[table]{xcolor}
+\usepackage{etoolbox}
+\let\openbox\undefined
+\usepackage{amsthm}
+\usepackage{diagbox}
+\usepackage{multirow}
+\usepackage{graphicx} % 用于调整图片和表格大小
+\usepackage{colortbl} % 用于表格中的颜色
+\usepackage{siunitx}
+\usepackage{algorithm}
+\usepackage{algpseudocode} % for \Call and pseudocode
+\usepackage{amsmath} % for \mathcal
+\usepackage[final]{pdfpages}
+\DeclareMathOperator*{\argmax}{arg\,max}
+% 定义 引言 问题
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheoremstyle{examplestyle}% 定义例子的样式
+  {\topsep}% 上面的距离
+  {\topsep}% 下面的距离
+  {}% 标题字体
+  {}% 缩进
+  {\bfseries}% 标题字体
+  {.}% 标题后面的标点符号
+  { }% 标题和正文之间的距离
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}% 标题格式
+
+\theoremstyle{examplestyle}% 使用例子的样式
+\newtheorem{example}{例}[chapter]% 定义例子的环境
+\newtheorem{definition}{定义}[chapter]
+\newtheorem{problem}{问题}[chapter]
+\newtheorem{proposition}{命题}[chapter]
+\newtheorem{prof}{\textbf{证明}}
+\newtheorem{mydef}{定义} 
+
+
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{geometry}
+\geometry{a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+
+\graphicspath{{figures/}} % 设置插图文件存放位置
+\addbibresource{ref.bib} % 设置参考文献文件位置
+
+\clc{} % 确定图书分类号后填写
+\ctitle{复杂场景下火焰与烟雾高效检测方法研究与应用}
+\cmajor{软件工程}
+\research{目标检测}
+\cauthor{许佳豪}
+\id{202422000664}
+\csupervisor{肖斌}
+
+% 英文封面，暂不要求
+% \etitle{TITLE TITLE TITLE TITLE TITLE TITLE}
+% \emajor{major}
+% \eauthor{author name}
+% \esupervisor{supervisor name}
+% \edate{}
+
+% \degree{学位} % 学位类型，可选：学术学位、专业学位。该设置会影响封面及页眉
+\cdate{} % 确定论文完成时间后填写
+
+\begin{document}
+
+
+
+% 使用单独的 PDF 封面
+\pdfbookmark{封面}{coverbookmark} % 添加书签
+\includepdf[pages=-]{最终封面.pdf}
+\newpage
+
+% 版权声明与独创性声明
+\makecopyright
+
+% 摘要、目录页
+\frontmatter
+
+% 摘要
+\include{src/abstract}
+
+% 生成目录
+\tableofcontents
+
+
+% \listoffigures
+% \listoftables
+
+% 正文
+\mainmatter
+
+% 正文章节可以按实际内容增删
+\include{src/chapter1}
+\include{src/chapter1.5}
+\include{src/chapter2}
+\include{src/chapter3}
+\include{src/chapter4}
+
+\backmatter
+
+% 致谢
+\include{src/ack}
+
+% 显示参考文献列表，并加参考文献加入目录
+\printbibliography[heading=bibintoc]
+
+% 攻读硕士学位期间发表的论文及科研成果
+\include{src/resume}
+
+\end{document}
